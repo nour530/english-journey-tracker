@@ -1,0 +1,17 @@
+/* Web version: phone layout (the desktop app is built for a wide window) */
+@media (max-width: 760px) {
+  html, body { overflow-x: hidden; }
+  body { flex-direction: column; height: auto; min-height: 100vh; }
+  .sidebar { width: 100%; flex-direction: column; padding: 12px; gap: 10px; border-right: 0; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; height: auto; }
+  nav { flex-direction: row; overflow-x: auto; gap: 4px; }
+  nav button { white-space: nowrap; flex: none; }
+  .side-foot { display: none; }
+  main { padding: 16px 14px 40px; overflow: visible; }
+  .stats, .test-cards, .milestones, .flow, .links, .word-form { grid-template-columns: 1fr 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .pw-head { grid-template-columns: 40px 1fr 20px; }
+  .pw-head > :nth-child(3), .pw-head > :nth-child(4) { display: none; }
+  .pw-day { grid-template-columns: 20px 1fr 60px; }
+  .pw-day > :nth-child(3), .pw-day > :nth-child(4), .pw-day > :nth-child(6) { display: none; }
+  .week-dots, .wk-strip { gap: 3px; }
+}
