@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:">
+  <title>English Journey</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="English Journey: a 12-week plan to reach B2+ with daily grammar, vocabulary, reading and podcast tasks. Web version of the desktop app by Nour Mansour.">
+  <link rel="icon" href="../assets/icon.png">
+  <link rel="stylesheet" href="../src/styles.css">
+  <link rel="stylesheet" href="web.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="../assets/icon.png" alt="">
+      <div>
+        <strong>English Journey</strong>
+        <span>B2 → strong B2+ in 12 weeks</span>
+      </div>
+    </div>
+    <nav>
+      <button data-view="today" class="active">Today</button>
+      <button data-view="grammar">Grammar</button>
+      <button data-view="vocab">Vocabulary</button>
+      <button data-view="podcasts">Podcasts</button>
+      <button data-view="plan">My plan</button>
+      <button data-view="settings">Reminders & settings</button>
+    </nav>
+    <div class="side-foot" id="sideStreak"></div>
+  </aside>
+
+  <main>
+    <!-- Back / Next through the pages you visited -->
+    <div class="topnav">
+      <button class="nav-btn" id="navBack" title="Previous page (Alt + ←)" disabled>‹ Back</button>
+      <button class="nav-btn" id="navNext" title="Next page (Alt + →)" disabled>Next ›</button>
+      <span class="nav-where" id="navWhere"></span>
+    </div>
+
+    <!-- TODAY -->
+    <section id="view-today" class="view active">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow" id="todayEyebrow"></p>
+          <h1 id="todayTitle"></h1>
+          <p class="muted" id="todayLesson"></p>
+        </div>
+        <div class="day-nav">
+          <button class="icon-btn" id="prevDay" title="Previous day">‹</button>
+          <button class="ghost" id="goToday">Today</button>
+          <button class="icon-btn" id="nextDay" title="Next day">›</button>
+        </div>
+      </header>
+
+      <div class="card progress-card">
+        <div class="progress-top">
+          <span>Daily progress</span>
+          <strong id="progressPct">0%</strong>
+        </div>
+        <div class="bar"><div class="bar-fill" id="progressFill"></div></div>
+        <p class="muted small" id="progressText"></p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Today's tasks</h2>
+          <ul class="tasks" id="taskList"></ul>
+          <form class="inline-form" id="customTaskForm">
+            <input id="customTaskInput" placeholder="Add your own task for this day..." maxlength="120">
+            <button class="primary">Add</button>
+          </form>
+        </div>
+        <div class="stack">
+          <div class="stats">
+            <div class="stat"><span id="statStreak">0</span><label>day streak</label></div>
+            <div class="stat"><span id="statWords">0</span><label>words saved</label></div>
+            <div class="stat"><span id="statMinutes">0</span><label>podcast minutes</label></div>
+          </div>
+          <div class="card">
+            <h2>Journey</h2>
+            <div class="bar thin"><div class="bar-fill" id="journeyFill"></div></div>
+            <p class="muted small" id="journeyText"></p>
+            <div class="row between wk-head">
+              <h3 id="wkTitle">This week</h3>
+              <button class="link-btn" id="wkOpenPlan">Open in plan ›</button>
+            </div>
+            <div class="wk-strip" id="wkStrip"></div>
+            <h3>Last 7 days</h3>
+            <div class="week-dots" id="weekDots"></div>
+          </div>
+          <div class="card tip">
+            <h3>Professor's tip</h3>
+            <p id="tipText"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRAMMAR -->
+    <section id="view-grammar" class="view">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Grammar from zero</p>
+          <h1>Grammar roadmap</h1>
+          <p class="muted">72 lessons, A1 → C1. The plan moves on only when you finish a lesson, so a missed day never skips one. Star the lessons you want to revise again.</p>
+        </div>
+      </header>
+      <div class="card"><div class="bar thin"><div class="bar-fill" id="grammarFill"></div></div><p class="muted small" id="grammarText"></p></div>
+      <div class="card"><h2>Tests</h2><div class="test-cards" id="testCards"></div></div>
+      <div id="grammarWeeks"></div>
+    </section>
+
+    <!-- VOCAB -->
+    <section id="view-vocab" class="view">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Your word bank</p>
+          <h1>Vocabulary</h1>
+          <p class="muted" id="vocabSummary"></p>
+        </div>
+        <button class="primary" id="quizBtn">Quiz me</button>
+      </header>
+      <div class="card">
+        <form class="word-form" id="wordForm">
+          <input id="wWord" placeholder="Word or expression" required maxlength="60">
+          <input id="wMeaning" placeholder="Meaning" required maxlength="140">
+          <input id="wExample" placeholder="Your own example sentence" maxlength="200">
+          <button class="primary">Save word</button>
+        </form>
+      </div>
+      <div class="card" id="quizCard" hidden>
+        <p class="eyebrow" id="quizMode">Review</p>
+        <h2 id="quizWord"></h2>
+        <p id="quizAnswer" class="muted" hidden></p>
+        <div class="row">
+          <button class="ghost" id="quizReveal">Show meaning</button>
+          <button class="ghost" id="quizKnew">I knew it ✓</button>
+          <button class="ghost" id="quizMiss">I didn't know ✗</button>
+          <button class="ghost" id="quizClose">Close</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="row between">
+          <input id="wordSearch" class="search" placeholder="Search words...">
+          <select id="wordFilter">
+            <option value="all">All words</option>
+            <option value="due">Due for review</option>
+            <option value="learning">Still learning</option>
+            <option value="known">Known</option>
+          </select>
+        </div>
+        <table class="table">
+          <thead><tr><th>Word</th><th>Meaning</th><th>Example</th><th>Added</th><th>Next review</th><th></th></tr></thead>
+          <tbody id="wordRows"></tbody>
+        </table>
+        <p class="empty" id="wordEmpty">No words yet. Add today's 7 new words above.</p>
+      </div>
+    </section>
+
+    <!-- PODCASTS -->
+    <section id="view-podcasts" class="view">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Listening</p>
+          <h1>Podcasts</h1>
+          <p class="muted" id="podSummary"></p>
+        </div>
+      </header>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Log an episode</h2>
+          <form class="stack-form" id="podForm">
+            <input id="pShow" list="podList" placeholder="Podcast" required maxlength="80">
+            <datalist id="podList"></datalist>
+            <input id="pEpisode" placeholder="Episode title" maxlength="120">
+            <input id="pMinutes" type="number" min="1" max="600" placeholder="Minutes listened" required>
+            <textarea id="pNotes" rows="3" placeholder="New expressions you heard..." maxlength="400"></textarea>
+            <button class="primary">Save episode</button>
+          </form>
+        </div>
+        <div class="card">
+          <h2>Recommended for you</h2>
+          <ul class="recs" id="podRecs"></ul>
+        </div>
+      </div>
+      <div class="card">
+        <h2>History</h2>
+        <ul class="history" id="podHistory"></ul>
+        <p class="empty" id="podEmpty">No episodes logged yet.</p>
+      </div>
+    </section>
+
+    <!-- PLAN -->
+    <section id="view-plan" class="view">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">From your English professor</p>
+          <h1>Your 12-week plan</h1>
+          <p class="muted">B2 → strong B2+ in about 100 hours. Click any day to open its tasks.</p>
+        </div>
+        <button class="primary" id="planToToday">Go to today ›</button>
+      </header>
+
+      <!-- Overview: progress + milestones -->
+      <div class="card">
+        <div class="progress-top"><span>Journey progress</span><strong id="planPct">0%</strong></div>
+        <div class="bar"><div class="bar-fill" id="planFill"></div></div>
+        <p class="muted small" id="planText"></p>
+        <div class="milestones" id="planMilestones"></div>
+      </div>
+
+      <!-- Daily flow -->
+      <div class="card">
+        <h2>Your daily flow <span class="muted small">· about 75 minutes, in this order</span></h2>
+        <div class="flow">
+          <div class="flow-step Grammar"><b>1</b><strong>Grammar</strong><span>25 min · 10 on skim weeks</span><p>Rule, examples, common mistake, exercise + quick review</p></div>
+          <div class="flow-step Vocabulary"><b>2</b><strong>Vocabulary</strong><span>10 min</span><p>Due reviews first, then 7 new words + phrasal verb</p></div>
+          <div class="flow-step Reading"><b>3</b><strong>Reading</strong><span>15 min</span><p>One short B2 article: main idea, then words</p></div>
+          <div class="flow-step Podcast"><b>4</b><strong>Podcast</strong><span>15 min</span><p>Once without transcript, once with</p></div>
+          <div class="flow-step Speaking"><b>5</b><strong>Speak / write</strong><span>10 min</span><p>Answer the day's question with today's grammar</p></div>
+        </div>
+        <div class="flow-rules">
+          <span><b>Day 7</b> light review · 50 min</span>
+          <span><b>Days 0, 28, 56, 84</b> tests</span>
+          <span><b>Missed a day?</b> You continue where you stopped</span>
+          <span><b>Words & grammar</b> come back after 1, 3, 7, 21 days</span>
+        </div>
+      </div>
+
+      <!-- Weeks -->
+      <div class="row between plan-toolbar">
+        <h2>Week by week</h2>
+        <div class="row">
+          <button class="ghost" id="planExpand">Expand all</button>
+          <button class="ghost" id="planCollapse">Collapse all</button>
+        </div>
+      </div>
+      <div id="planWeeks"></div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section id="view-settings" class="view">
+      <header class="page-head">
+        <div>
+          <p class="eyebrow">Stay consistent</p>
+          <h1>Reminders & settings</h1>
+          <p class="muted">Reminders appear as Windows notifications. Closing the window keeps the app in the system tray so reminders still work.</p>
+        </div>
+      </header>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Daily reminders</h2>
+          <ul class="reminders" id="reminderList"></ul>
+          <form class="inline-form" id="reminderForm">
+            <input type="time" id="rTime" required>
+            <input id="rLabel" placeholder="Message (e.g. Podcast time!)" maxlength="80">
+            <button class="primary">Add</button>
+          </form>
+          <button class="ghost small-btn" id="testNotif">Send a test notification</button>
+        </div>
+        <div class="card">
+          <h2>Settings</h2>
+          <label class="field">Journey start date
+            <input type="date" id="startDate">
+          </label>
+          <label class="check"><input type="checkbox" id="startup"> Start English Journey when Windows starts</label>
+          <div class="row">
+            <button class="ghost" id="exportBtn">Export backup</button>
+            <button class="ghost" id="importBtn">Import backup</button>
+            <input type="file" id="importFile" accept=".json" hidden>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <div class="overlay" id="detailOverlay" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+      <header class="modal-head">
+        <div>
+          <div class="t-meta"><span class="tag" id="dTag"></span><span id="dMeta"></span></div>
+          <h2 id="dTitle"></h2>
+        </div>
+        <button class="icon-btn" id="dClose" title="Close (Esc)">×</button>
+      </header>
+      <div class="modal-body" id="dBody"></div>
+      <footer class="modal-foot">
+        <button class="ghost" id="dPrev">‹ Previous task</button>
+        <button class="primary" id="dDone"></button>
+        <button class="ghost" id="dNext">Next task ›</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="../src/details.js"></script>
+  <script src="../src/resources.js"></script>
+  <script src="../src/plan.js"></script>
+  <script src="../src/app.js"></script>
+  <script src="web.js"></script>
+</body>
+</html>
